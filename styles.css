@@ -3,6 +3,7 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
@@ -27,6 +28,9 @@ body {
     font-weight: 600;
     color: #1b1e24;
     margin-bottom: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .first-nav {
@@ -84,12 +88,13 @@ h2 {
 
 .food-row {
     display: flex;
+    justify-content: space-between;
+    align-self: center;
 }
 
 .food {
     height: 180px;
     width: 144px;
-    padding-right: 1.5rem;
 }
 
 .food-divider {
@@ -188,9 +193,229 @@ h2 {
     list-style: none;
     padding-inline: 0.7rem;
     padding-block: 0.4rem;
+    margin-bottom: 2rem;
     border: 1px solid #dbdbdc;
     border-radius: 20px;
     color: #414449;
     font-size: 14px;
     cursor: pointer;
 }
+
+.hotels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 5rem;
+}
+
+.hotel {
+    cursor: pointer;
+}
+
+.hotel:hover {
+    transform: scale(0.95);
+    transform-origin: center center 0px;
+    transition: 0.1s ease-in-out;
+}
+
+.hotel-img {
+    width: 340px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.custom {
+    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+}
+
+.hotel-details {
+    margin-top: 4px;
+    margin-left: 10px;
+}
+
+.best-place {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: -0.6px;
+}
+
+.citie-location {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.citie-location li {
+    text-align: center;
+    font-weight: 500;
+    list-style: none;
+    padding-block: 1rem;
+    width: calc(25% - 32px);
+    /* margin: 0px 16px 16px; */
+    margin-right: 32px;
+    margin-bottom: 16px;
+    border: 1.5px solid #e5e6e6;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.show-btn {
+    color: #ff5200;
+}
+
+footer {
+    background-color: #f0f0f5;
+    padding: 40px 0;
+}
+
+.app-banner {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.app-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.app-banner-text {
+    font-size: 18px;
+    color: #3d4152;
+    font-weight: 600;
+}
+
+.app-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.app-button {
+    display: inline-block;
+}
+
+.app-button img {
+    height: 50px;
+    transition: transform 0.2s;
+}
+
+.footer-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px 40px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 40px;
+}
+
+.footer-column h3 {
+    font-size: 16px;
+    color: #3d4152;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: #686b78;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-column ul li a:hover {
+    color: #fc8019;
+}
+
+.brand-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #ff6b35;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: white;
+}
+
+.brand-text h2 {
+    font-size: 28px;
+    color: #3d4152;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.copyright {
+    color: #686b78;
+    font-size: 13px;
+}
+
+.cities-dropdown {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #cccdd2;
+    border-radius: 12px;
+    background-color: #f0f0f5;
+    color: #62656a;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'viewBox='0 0 12 12'%3E%3Cpath fill='%23686b78' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    padding-right: 40px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-links a {
+    width: 35px;
+    height: 35px;
+    background-color: #202020;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.social-links svg {
+    width: 16px;
+    height: 16px;
+    fill: white;
+}
+
